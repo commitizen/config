@@ -112,7 +112,7 @@ function parseConfigFile(configPath) {
   let buffer = fs.readFileSync(configPath);
   if (!isUtf8(buffer)) {
     throw new Error(
-      `The config file at "${configPath}" contains invalid charset, expect utf8`,
+      `The config file at "${configPath}" isn't UTF-8. Save it as UTF-8 and try again.`,
     );
   }
 

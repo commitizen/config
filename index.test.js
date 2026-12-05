@@ -95,7 +95,7 @@ describe('@commitizen/config', function () {
 
     it('throws for a file that is not UTF-8', function () {
       expect(() => load('invalid-charset.json', fixtures)).to.throw(
-        /contains invalid charset/,
+        /isn't UTF-8\. Save it as UTF-8/,
       );
     });
 
