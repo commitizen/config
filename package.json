@@ -1,0 +1,84 @@
+{
+  "name": "@commitizen/config",
+  "version": "0.0.0-development",
+  "description": "Finds and reads commitizen configuration (.czrc, .cz.json or package.json config.commitizen).",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "test": "c8 --100 --reporter=text mocha index.test.js",
+    "format": "prettier --write *.js",
+    "semantic-release": "semantic-release"
+  },
+  "homepage": "https://github.com/commitizen/config",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/commitizen/config.git"
+  },
+  "keywords": [
+    "commitizen",
+    "config",
+    "czrc"
+  ],
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^22.23.5 || ^24.22.3 || ^26.13.1",
+      "onFail": "error"
+    }
+  },
+  "packageManager": "pnpm@12.25.1",
+  "author": "Jim Cummins <jimthedev@gmail.com>",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "strip-json-comments": "^5.1.0"
+  },
+  "devDependencies": {
+    "@semantic-release/exec": "^7.1.0",
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "conventional-changelog-conventionalcommits": "^10.4.1",
+    "mocha": "^12.0.3",
+    "prettier": "^3.10.1",
+    "semantic-release": "^26.0.1"
+  },
+  "release": {
+    "preset": "conventionalcommits",
+    "plugins": [
+      "@semantic-release/commit-analyzer",
+      "@semantic-release/release-notes-generator",
+      [
+        "@semantic-release/npm",
+        {
+          "npmPublish": false
+        }
+      ],
+      [
+        "@semantic-release/exec",
+        {
+          "publishCmd": "npm stage publish --tag latest --provenance --loglevel verbose"
+        }
+      ],
+      [
+        "@semantic-release/github",
+        {
+          "draftRelease": true,
+          "successComment": false,
+          "releasedLabels": false
+        }
+      ]
+    ]
+  }
+}
