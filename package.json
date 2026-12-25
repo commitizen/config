@@ -1,6 +1,6 @@
 {
   "name": "@commitizen/config",
-  "version": "0.0.0-development",
+  "version": "0.0.0",
   "description": "Finds and reads commitizen configuration (.czrc, .cz.json or package.json config.commitizen).",
   "type": "module",
   "main": "index.js",
@@ -36,7 +36,7 @@
       "onFail": "error"
     }
   },
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.30.1",
   "author": "Jim Cummins <jimthedev@gmail.com>",
   "license": "MIT",
   "publishConfig": {
